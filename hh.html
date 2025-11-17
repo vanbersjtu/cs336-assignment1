@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>乐高会玩创造营：沉浸式创意体验</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.2/echarts.min.js"></script>
+<style>
+    /* ---------- 设计变量（来自母版） ---------- */
+    :root {
+      --font-weight-normal: 400;
+      --font-weight-bold: 700;
+      --color-primary: rgb(0, 0, 0);
+      --color-secondary: rgb(220, 38, 38);
+      --color-accent: rgb(34, 197, 94);
+      --color-bg: rgb(255, 255, 255);
+      --color-bg-alt: rgb(251, 245, 236);
+      --color-dark: rgb(0, 0, 0);
+      --color-light: rgb(255, 255, 255);
+      --color-orange: rgb(249, 115, 22);
+      --color-lego-yellow: rgb(255, 205, 0);
+      --color-lego-red: rgb(237, 41, 57);
+      --color-lego-blue: rgb(0, 109, 183);
+
+      --space-page-x: 48px;
+      --space-page-y: 40px;
+      --radius-md: 8px;
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* ---------- 字体与全局设置 ---------- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue','Arial',sans-serif;
+      background-color: var(--color-dark);
+      color: var(--color-light);
+      box-sizing: border-box;
+    }
+
+    h1.title {
+      font-size: 42px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.2;
+      color: var(--color-light);
+      margin: 0;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    h2.subtitle {
+      font-size: 22px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.3;
+      color: var(--color-light);
+      margin: 0;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+
+    p.body-text {
+      font-size: 13px;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+      color: var(--color-light);
+      margin: 0;
+      opacity: 0.85;
+      text-align: justify;
+    }
+
+    p.caption {
+      font-size: 11px;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.4;
+      opacity: 0.8;
+      margin: 0;
+      text-align: justify;
+    }
+
+    p.footer-text {
+      font-size: 10px;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.3;
+      opacity: 0.6;
+      margin: 0;
+      text-align: justify;
+    }
+
+    /* ---------- 页面容器 ---------- */
+    .container {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      padding: var(--space-page-y) var(--space-page-x);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgb(15, 15, 25) 0%, rgb(30, 30, 45) 100%);
+      display: flex;
+      gap: 35px;
+    }
+
+    /* ---------- 四角标识系统 ---------- */
+    .corner-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .corner-top-left {
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      font-size: 10px;
+      font-weight: var(--font-weight-normal);
+      color: var(--color-lego-yellow);
+      opacity: 0.7;
+    }
+
+    .corner-top-right {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-size: 10px;
+      font-weight: var(--font-weight-normal);
+      color: var(--color-lego-yellow);
+      opacity: 0.7;
+    }
+
+    .corner-bottom-left {
+      position: absolute;
+      bottom: 16px;
+      left: 24px;
+      font-size: 10px;
+      font-weight: var(--font-weight-normal);
+      color: var(--color-lego-yellow);
+      opacity: 0.7;
+    }
+
+    .corner-bottom-right {
+      position: absolute;
+      bottom: 16px;
+      right: 24px;
+      font-size: 10px;
+      font-weight: var(--font-weight-normal);
+      color: var(--color-lego-yellow);
+      opacity: 0.7;
+    }
+
+    /* ---------- 左侧区域 ---------- */
+    .left-section {
+      width: 52%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-sizing: border-box;
+      flex: 1;
+    }
+
+    .main-title {
+      height: 12%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .component-item {
+      height: 38%;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .circle-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, rgba(255, 205, 0, 0.3), rgba(255, 205, 0, 0.1));
+      border: 3px solid var(--color-lego-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(255, 205, 0, 0.3);
+    }
+
+    .circle-icon.task-icon::after {
+      content: "任务";
+      font-size: 22px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-light);
+    }
+
+    .circle-icon.map-icon::after {
+      content: "地图";
+      font-size: 22px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-light);
+    }
+
+    .circle-icon .progress-arc {
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--color-lego-red) 0deg, var(--color-lego-red) 90deg, transparent 90deg);
+    }
+
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .content-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .red-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--color-lego-red);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--color-lego-red);
+    }
+
+    /* ---------- 右侧区域 ---------- */
+    .right-section {
+      width: 48%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scroll-container {
+      width: 100%;
+      height: 92%;
+      background: linear-gradient(135deg, rgb(255, 250, 240) 0%, rgb(255, 245, 230) 100%);
+      border-radius: var(--radius-md);
+      position: relative;
+      padding: 24px;
+      box-sizing: border-box;
+      color: var(--color-primary);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .scroll-container::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 20px;
+      right: 20px;
+      height: 12px;
+      background: linear-gradient(90deg, var(--color-lego-red), var(--color-lego-yellow));
+      border-radius: 6px;
+    }
+
+    .scroll-container::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 20px;
+      right: 20px;
+      height: 12px;
+      background: linear-gradient(90deg, var(--color-lego-yellow), var(--color-lego-blue));
+      border-radius: 6px;
+    }
+
+    .scroll-title {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .scroll-title h2 {
+      color: var(--color-primary);
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .scroll-title p {
+      color: var(--color-primary);
+      font-size: 12px;
+      opacity: 0.7;
+      margin: 4px 0 0 0;
+    }
+
+    .map-visualization {
+      height: 50%;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .experience-points {
+      height: 35%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      background-color: rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius-md);
+      box-sizing: border-box;
+    }
+
+    .point-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      background-color: white;
+      border-radius: 6px;
+      border-left: 3px solid var(--color-lego-blue);
+      font-size: 11px;
+      color: var(--color-primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .point-icon {
+      width: 24px;
+      height: 24px;
+      background-color: var(--color-lego-yellow);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 10px;
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+<!-- 四角标识系统 -->
+<div class="corner-labels">
+<div class="corner-top-left">乐高创意拼搭艺术</div>
+<div class="corner-top-right">2024</div>
+<div class="corner-bottom-left">互动体验与社群创作</div>
+<div class="corner-bottom-right">LEGO Creation Camp</div>
+</div>
+<!-- 左侧区域 -->
+<div class="left-section">
+<!-- 主标题 -->
+<div class="main-title">
+<h1 class="title">会玩创造营<br/>沉浸式体验</h1>
+</div>
+<!-- 任务挑战组件 -->
+<div class="component-item">
+<div class="circle-icon task-icon">
+<div class="progress-arc"></div>
+</div>
+<div class="content-area">
+<div class="content-header">
+<div class="red-dot"></div>
+<h2 class="subtitle">任务挑战解锁系统</h2>
+</div>
+<p class="body-text">
+            每个体验点设置专属任务挑战，参与者完成任务后可通过可视化小程序解锁"创想星"地图的一部分。
+            任务难度层层递进，让参与者在九大城市巡展中体验持续的探索乐趣，每个解锁都是一次成就的见证。
+          </p>
+</div>
+</div>
+<!-- 地图串联组件 -->
+<div class="component-item">
+<div class="circle-icon map-icon">
+<div class="progress-arc" style="background: conic-gradient(from 0deg, var(--color-lego-red) 0deg, var(--color-lego-red) 180deg, transparent 180deg);"></div>
+</div>
+<div class="content-area">
+<div class="content-header">
+<div class="red-dot"></div>
+<h2 class="subtitle">串联式体验设计</h2>
+</div>
+<p class="body-text">
+            通过可视化地图将各个体验点完美串联，形成连贯的互动体验路径。
+            参与者从起点出发，逐步解锁各个区域，最终到达整个互动体验空间的核心位置，
+            感受从探索到征服的完整旅程，每一步都充满惊喜与成就感。
+          </p>
+</div>
+</div>
+</div>
+<!-- 右侧区域 -->
+<div class="right-section">
+<div class="scroll-container">
+<div class="scroll-title">
+<h2>创想星互动地图</h2>
+<p>九大城市 • 串联体验 • 解锁探索</p>
+</div>
+<div class="map-visualization">
+<div id="map-chart" style="width: 100%; height: 100%;"></div>
+</div>
+<div class="experience-points">
+<div class="point-item">
+<div class="point-icon">1</div>
+<span>创意起点 - 任务接取区</span>
+</div>
+<div class="point-item">
+<div class="point-icon">2</div>
+<span>拼搭挑战 - 技能提升区</span>
+</div>
+<div class="point-item">
+<div class="point-icon">3</div>
+<span>互动展示 - 作品分享区</span>
+</div>
+<div class="point-item">
+<div class="point-icon">4</div>
+<span>核心体验 - 创想星中心</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // 初始化地图图表
+    const chart = echarts.init(document.getElementById('map-chart'));
+    
+    const option = {
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'item',
+        formatter: '{b}: {c}个城市站点'
+      },
+      series: [{
+        type: 'graph',
+        layout: 'force',
+        symbolSize: 50,
+        roam: false,
+        label: {
+          show: true,
+          position: 'inside',
+          fontSize: 11,
+          color: '#fff',
+          fontWeight: 'bold'
+        },
+        itemStyle: {
+          color: function(params) {
+            const colors = ['#ffcd00', '#ed2939', '#006db7', '#22c55e'];
+            return colors[params.dataIndex % colors.length];
+          },
+          borderColor: '#fff',
+          borderWidth: 2,
+          shadowBlur: 10,
+          shadowColor: 'rgba(0,0,0,0.3)'
+        },
+        lineStyle: {
+          color: '#ffcd00',
+          width: 3,
+          curveness: 0.2,
+          opacity: 0.6
+        },
+        force: {
+          repulsion: 100,
+          edgeLength: [80, 120]
+        },
+        data: [
+          { name: '起点', value: 9, symbolSize: 60 },
+          { name: '挑战1', value: 7, symbolSize: 50 },
+          { name: '挑战2', value: 6, symbolSize: 50 },
+          { name: '挑战3', value: 5, symbolSize: 50 },
+          { name: '核心', value: 9, symbolSize: 70 }
+        ],
+        links: [
+          { source: '起点', target: '挑战1' },
+          { source: '挑战1', target: '挑战2' },
+          { source: '挑战2', target: '挑战3' },
+          { source: '挑战3', target: '核心' }
+        ]
+      }],
+      graphic: [{
+        type: 'text',
+        left: 20,
+        top: 20,
+        style: {
+          text: '✨ 解锁进度',
+          fontSize: 11,
+          color: '#ed2939',
+          fontWeight: 'bold'
+        }
+      }]
+    };
+    
+    chart.setOption(option);
+
+    // 响应式调整
+    window.addEventListener('resize', function() {
+      chart.resize();
+    });
+  </script>
+</body>
+</html>

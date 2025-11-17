@@ -1,0 +1,20 @@
+{
+  "layout_issues": {
+    "overflow": [],
+    "overlap": [],
+    "selfOverflow": []
+  },
+  "score": {
+    "score": 100,
+    "penalties": {
+      "overflow": 0,
+      "overlap": 0,
+      "self_overflow": 0
+    },
+    "details": {
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "self_overflow_count": 0
+    }
+  }
+}

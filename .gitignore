@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Pytest cache
+.pytest_cache/
+
+# IDE specific files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Checkpoint files
+checkpoint/
+checkpoints/
+*.pth
+*.pt
+
+# Wandb logs
+wandb/
+
+# Data files (uncomment if you don't want to commit data files)
+# data/
+# *.txt
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
